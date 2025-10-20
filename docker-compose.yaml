@@ -1,0 +1,21 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: kaiburr-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: kaiburr_taskmanager
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - kaiburr-network
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  kaiburr-network:
+    driver: bridge
